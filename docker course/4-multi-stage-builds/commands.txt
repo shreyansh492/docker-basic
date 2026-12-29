@@ -1,0 +1,31 @@
+
+to build image
+docker build -t hello-api  .   ---> (building the image using dockerfile  in . location)
+             | tag| image name
+docker run --name hello-api-docker -p 8000:8000 hello-api ---> running the image
+                  | container name|             |image name|  
+
+docker system prune -a ---> remove all artifacts
+
+docker rm -f hello-api-docker-2
+docker rm -f hello-api-docker
+    - "-f" is for force delete, even if a container is running
+
+docker images -a
+
+docker run --name hello-api-docker -p 8000:8000 -v counter-data:/data           hello-api ---> running the image
+                  | container name|               |local path: docker_file_path|  |image_name|  
+    - Your -v counter-data:/data mount maps /data inside the hello-api container to a Docker-managed
+    volume directory inside that Linux VM, not directly under a normal macOS directory like /var/lib/docker/volumes/....
+
+
+Multi-stage build
+    - Builder stage
+    - Runtime stage
+
+    - "--no-cache-dir"
+        Installed, not duplicated: pip still downloads the package and installs it into your target directory (such as site-packages or /install), so the app still has the library.
+
+        No local wheel copy: Because --no-cache-dir skips writing to ~/.cache/pip, you do not keep a second archive/wheel copy taking up space in the image layer.
+
+        Re-download on bring-back: If you remove the library, rebuild, and later add it back, pip has to fetch it from the network again instead of pulling a wheel from ~/.cache/pip.

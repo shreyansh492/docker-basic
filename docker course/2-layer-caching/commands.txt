@@ -1,0 +1,8 @@
+
+to build image
+docker build -t hello-api  .   ---> (building the image using dockerfile  in . location)
+             | tag| image name
+docker run --name hello-api-docker -p 8000:8000 hello-api ---> running the image
+                  | container name|             |image name|  
+
+docker system prune -a ---> remove all artifacts
